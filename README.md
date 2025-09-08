@@ -1,3 +1,5 @@
+# javaoops
+This is java revising repo
 # Java OOPs
 
 This repository contains examples and explanations of Object-Oriented Programming (OOP) concepts using Java.
