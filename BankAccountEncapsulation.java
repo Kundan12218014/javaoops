@@ -3,7 +3,7 @@ import java.util.*;
 
 class BankAccount{
   private String accountNumber;
-  private int balance;
+  private double balance;
   private int pin;
   private static final double LIMIT=10000.0;
   
@@ -28,7 +28,7 @@ class BankAccount{
   private boolean verifyPin(Scanner sc){
     int attempts=3;
     while(attempts>0){
-      System.out.println("Enter PIN (0 to Cancel): ");
+      System.out.print("Enter PIN (0 to Cancel): ");
       int enteredPin=sc.nextInt();
       if(enteredPin==0){
         System.out.println("Transaction cancelled.");
@@ -57,7 +57,7 @@ class BankAccount{
     }
   }
 
-  public void deposit(int amount,Scanner sc){
+  public void deposit(double amount,Scanner sc){
       if(!verifyPin(sc)) return;
 
       
@@ -70,7 +70,7 @@ class BankAccount{
       }
   }
 
-  public void withdraw(int amount,Scanner sc){
+  public void withdraw(double amount,Scanner sc){
        if(!verifyPin(sc)) return ;
       if(amount>0 && amount<=balance && amount<=LIMIT){
         balance-=amount;
@@ -90,10 +90,41 @@ public class BankAccountEncapsulation {
   public static void main(String args[]){
     BankAccount account=new BankAccount("AC12348762",1000000,1234);
     Scanner sc =new Scanner(System.in);
-    account.displayDetails();
-    account.deposit(10000,sc);
-    account.withdraw(3000,sc);
-    account.getBalance(sc);
-    account.changePin(sc);
+    while (true) {
+      System.out.println("\n============= ATM MENU ==============");
+      System.out.println("1. View Balance");
+      System.out.println("2. Deposit");
+      System.out.println("3. Withdraw");
+      System.out.println("4. Change PIN");
+      System.out.println("5. Exit");
+      System.out.println("Choose an option: ");
+
+      int choice=sc.nextInt();
+
+      switch(choice){
+        case 1:
+            account.getBalance(sc);
+            break;
+        case 2:
+            System.out.print("Enter amount to deposit: ");
+            double dep=sc.nextDouble();
+            account.deposit(dep,sc);
+            break;
+        case 3:
+            System.out.print("Enter the amount to withdraw: ");
+            double wd=sc.nextDouble();
+            account.withdraw(wd,sc);
+            break;
+        case 4:
+          account.changePin(sc);
+          break;
+        case 5:
+          System.out.println("Thank you for using the ATM. Good Bye");
+          System.exit(0);
+          break;
+        default:
+          System.out.println("Invalid option. Try again. ");
+      }
+    }
   }
 }
